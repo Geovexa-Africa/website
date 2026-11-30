@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geovexa Africa | Survey. Map. Monitor. Analyse.</title>
+  <meta name="description" content="Geovexa Africa provides precision Surveying, Geodesy & 3D, GIS, and Remote Sensing solutions across Kenya and East Africa." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Geovexa Africa Home">
+        <!-- Inline SVG Logo Mark (Adapts automatically to dark/light mode) -->
+        <!-- To use your PNG files instead, remove this SVG and uncomment the two <img> tags below -->
+        <svg class="brand-svg" viewBox="0 0 100 100" width="42" height="42" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45" />
+          <path d="M24 26 Q54 14 78 32" fill="none" stroke="#D49B35" stroke-width="3" stroke-linecap="round" />
+          <circle cx="80" cy="34" r="3.5" fill="#7FA67A" />
+          <path d="M68 42 A22 22 0 1 0 68 62 L68 54 L54 54" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Tripod Icon -->
+          <rect x="44" y="37" width="8" height="7" rx="1.5" fill="currentColor" />
+          <circle cx="48" cy="35" r="2.2" fill="#D49B35" />
+          <path d="M48 44 L40 65 M48 44 L48 66 M48 44 L56 65" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M38 68 Q48 64 58 68" fill="none" stroke="#D49B35" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Pin -->
+          <path d="M84 48 C80.5 48 78 50.8 78 54 C78 58 84 64 84 64 C84 64 90 58 90 54 C90 50.8 87.5 48 84 48 Z" fill="#7FA67A" />
+          <circle cx="84" cy="53.5" r="2" fill="var(--bg-primary)" />
+        </svg>
+        <!--
+        <img src="assets/logo-dark.png" alt="Geovexa Africa" class="brand-img logo-dark" />
+        <img src="assets/logo-light.png" alt="Geovexa Africa" class="brand-img logo-light" />
+        -->
+        <div class="brand-text">
+          <span class="brand-name">geovexa</span>
+          <span class="brand-tag">AFRICA</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#contact">Contact</a>
+        <a
+          href="https://wa.me/254708228111?text=Hello%20Geovexa%20Africa%2C%20I%20would%20like%20to%20inquire%20about%20your%20geospatial%20services."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          WhatsApp Us
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light theme" title="Switch theme">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">NAIROBI, KENYA · EAST AFRICA</p>
+          <h1>Survey. Map.<br />Monitor. <span class="accent-gold">Analyse.</span></h1>
+          <p class="hero-lead">
+            Geovexa Africa delivers engineering-grade land surveying, geodetic control, GIS systems, and satellite remote sensing for infrastructure, agriculture, and land management.
+          </p>
+          <div class="hero-cta">
+            <a
+              href="https://wa.me/254708228111?text=Hello%20Geovexa%20Africa%2C%20I%20would%20like%20to%20request%20a%20quote."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Request a Quote on WhatsApp
+            </a>
+            <a href="#services" class="btn btn-outline">Explore Services</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-value">4</span>
+              <span class="metric-label">Core Disciplines</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">RTK / SAR</span>
+              <span class="metric-label">Field-to-Orbit Stack</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">1.29°S, 36.82°E</span>
+              <span class="metric-label">Nairobi Operations</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="emblem-card">
+            <div class="grid-overlay" aria-hidden="true"></div>
+            <svg class="hero-emblem-svg" viewBox="0 0 220 220" aria-label="Geovexa Africa Emblem">
+              <circle cx="110" cy="110" r="102" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35" />
+              <circle cx="110" cy="110" r="94" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6" opacity="0.25" />
+              <!-- Orbital Arc -->
+              <path d="M52 56 Q116 30 168 68" fill="none" stroke="#D49B35" stroke-width="4.5" stroke-linecap="round" />
+              <!-- Satellite Star -->
+              <path d="M170 62 L172 68 L178 70 L172 72 L170 78 L168 72 L162 70 L168 68 Z" fill="#7FA67A" />
+              <!-- Letter G -->
+              <path d="M148 92 A46 46 0 1 0 148 134 L148 116 L118 116" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Survey Tripod -->
+              <rect x="96" y="79" width="16" height="14" rx="3" fill="currentColor" />
+              <circle cx="104" cy="75" r="4.5" fill="#D49B35" />
+              <path d="M104 93 L86 140 M104 93 L104 142 M104 93 L122 140" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M84 146 Q104 139 124 146" fill="none" stroke="#D49B35" stroke-width="4" stroke-linecap="round" />
+              <!-- Location Pin -->
+              <path d="M178 102 C170 102 164 108 164 115 C164 124 178 138 178 138 C178 138 192 124 192 115 C192 108 186 102 178 102 Z" fill="#7FA67A" />
+              <circle cx="178" cy="114" r="4.5" fill="var(--bg-surface)" />
+            </svg>
+            <div class="emblem-caption">
+              <span class="mono">GEOVEXA AFRICA</span>
+              <span class="caption-sub">Precision Geospatial Intelligence</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">CAPABILITIES</p>
+          <h2>Core Services</h2>
+          <p class="section-desc">
+            End-to-end spatial workflows—from millimeter-level field surveys to cloud-based satellite analytics.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Pillar 1 -->
+          <article class="service-card reveal">
+            <div class="service-head">
+              <span class="service-num mono">01</span>
+              <h3>Surveying</h3>
+            </div>
+            <ul class="service-list">
+              <li>Cadastral surveys</li>
+              <li>Topographic surveys</li>
+              <li>Engineering surveys</li>
+              <li>Construction setting-out</li>
+              <li>As-built surveys</li>
+              <li>Route surveys</li>
+              <li>Mining volumetrics</li>
+              <li>Deformation monitoring</li>
+              <li>Land subdivision</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="service-card reveal">
+            <div class="service-head">
+              <span class="service-num mono">02</span>
+              <h3>Geodesy &amp; 3D</h3>
+            </div>
+            <ul class="service-list">
+              <li>Control networks</li>
+              <li>GNSS / RTK</li>
+              <li>Precise levelling</li>
+              <li>Traversing</li>
+              <li>Datum transformation</li>
+              <li>Contour mapping</li>
+              <li>3D terrain modelling</li>
+              <li>Cartography</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="service-card reveal">
+            <div class="service-head">
+              <span class="service-num mono">03</span>
+              <h3>GIS</h3>
+            </div>
+            <ul class="service-list">
+              <li>Geodatabase design</li>
+              <li>Spatial analysis</li>
+              <li>Web mapping</li>
+              <li>Site suitability</li>
+              <li>Utility mapping</li>
+              <li>Field data collection</li>
+              <li>Network analysis</li>
+              <li>Custom dashboards</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 4 -->
+          <article class="service-card reveal">
+            <div class="service-head">
+              <span class="service-num mono">04</span>
+              <h3>Remote Sensing</h3>
+            </div>
+            <ul class="service-list">
+              <li>Drone mapping</li>
+              <li>Orthomosaics</li>
+              <li>Terrain models</li>
+              <li>Satellite imagery</li>
+              <li>Land-cover mapping</li>
+              <li>Change detection</li>
+              <li>Crop monitoring</li>
+              <li>Hazard mapping</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Case Studies Section -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">PORTFOLIO &amp; APPLICATIONS</p>
+          <h2>Featured Projects</h2>
+          <p class="section-desc">
+            Applied geospatial solutions across agriculture, infrastructure, and terrain intelligence.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Real Featured Project: Agriculture & Flood Risk -->
+          <article class="project-card featured-project reveal">
+            <div class="project-meta">
+              <span class="badge badge-sage">Agriculture &amp; Hazard Mapping</span>
+              <span class="mono project-loc">Baringo County, Kenya</span>
+            </div>
+            <h3>Spatial Flood Risk Framework for Optimal Maize Seed Production</h3>
+            <p>
+              Developed a Random Forest flood susceptibility and feature-selection framework across 2,877.3 acres of the Perkerra Irrigation Scheme. Using Sentinel-1 SAR bi-temporal change detection and hydrological terrain factors, the model identifies low-risk agricultural zones to protect high-value maize seed yields.
+            </p>
+            <div class="project-stats">
+              <div>
+                <span class="stat-val">89.7%</span>
+                <span class="stat-lbl">Classification Accuracy</span>
+              </div>
+              <div>
+                <span class="stat-val">0.972</span>
+                <span class="stat-lbl">Model AUC</span>
+              </div>
+              <div>
+                <span class="stat-val">2,877.3 ac</span>
+                <span class="stat-lbl">Scheme Area Analysed</span>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span>Sentinel-1 SAR</span>
+              <span>Random Forest</span>
+              <span>Google Earth Engine</span>
+              <span>QGIS</span>
+              <span>Precision Agriculture</span>
+            </div>
+          </article>
+
+          <!-- Clean Placeholder 1 -->
+          <article class="project-card placeholder-card reveal">
+            <div class="project-meta">
+              <span class="badge badge-gold">Surveying &amp; Geodesy</span>
+              <span class="mono project-loc">Upcoming Case Study</span>
+            </div>
+            <h3>Topographic &amp; Engineering Control Survey</h3>
+            <p>
+              High-accuracy RTK GNSS and Total Station topographic mapping, setting-out, and 3D terrain modelling for civil infrastructure and property development.
+            </p>
+            <div class="placeholder-footer">
+              <span class="mono">Documentation in progress</span>
+            </div>
+          </article>
+
+          <!-- Clean Placeholder 2 -->
+          <article class="project-card placeholder-card reveal">
+            <div class="project-meta">
+              <span class="badge badge-gold">Drone &amp; Photogrammetry</span>
+              <span class="mono project-loc">Upcoming Case Study</span>
+            </div>
+            <h3>UAV Orthomosaic &amp; Volumetric Analysis</h3>
+            <p>
+              High-resolution drone orthomosaics, Digital Surface Models (DSM), and stockpile volume calculations for quarry, mining, and construction monitoring.
+            </p>
+            <div class="placeholder-footer">
+              <span class="mono">Documentation in progress</span>
+            </div>
+          </article>
+
+          <!-- Clean Placeholder 3 -->
+          <article class="project-card placeholder-card reveal">
+            <div class="project-meta">
+              <span class="badge badge-sage">GIS &amp; Web Mapping</span>
+              <span class="mono project-loc">Upcoming Case Study</span>
+            </div>
+            <h3>Interactive Utility &amp; Asset Web GIS Dashboard</h3>
+            <p>
+              Custom spatial database design and browser-based mapping dashboards for real-time field data collection, route optimization, and infrastructure tracking.
+            </p>
+            <div class="placeholder-footer">
+              <span class="mono">Documentation in progress</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operational Coverage Map (Leaflet.js) -->
+    <section class="section" id="coverage">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">OPERATIONAL FOOTPRINT</p>
+          <h2>Where We Work</h2>
+          <p class="section-desc">
+            Headquartered in Nairobi with rapid field deployment across Kenya and remote sensing coverage across East Africa.
+          </p>
+        </div>
+
+        <div class="map-wrapper reveal">
+          <div id="coverageMap" class="leaflet-container-custom" aria-label="Interactive operational coverage map of Kenya"></div>
+          <div class="map-legend">
+            <span><i class="dot dot-gold"></i> Headquarters (Nairobi)</span>
+            <span><i class="dot dot-sage"></i> Featured Project &amp; Active Regions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2>Start a Project With Us</h2>
+          <p class="section-desc">
+            Need a survey crew on-site, a spatial dataset, or a custom remote sensing analysis? Reach out directly via WhatsApp, phone, or email.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-label mono">WHATSAPP &amp; CALLS (PRIMARY)</span>
+              <a href="https://wa.me/254708228111" target="_blank" rel="noopener noreferrer" class="contact-value">
+                +254 708 228 111
+              </a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label mono">PHONE / DIRECT LINE</span>
+              <a href="tel:+254793979173" class="contact-value">+254 793 979 173</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label mono">EMAIL</span>
+              <a href="mailto:geovexaafrica@gmail.com" class="contact-value">geovexaafrica@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label mono">LOCATION</span>
+              <span class="contact-value">Nairobi, Kenya</span>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <!-- Replace the href below with your actual WhatsApp Channel invite link -->
+            <a href="https://whatsapp.com/channel/YOUR_CHANNEL_LINK" target="_blank" rel="noopener noreferrer" class="social-pill">
+              WhatsApp Channel
+            </a>
+            <a href="mailto:geovexaafrica@gmail.com" class="social-pill">
+              Email
+            </a>
+            <!-- Uncomment once your LinkedIn page is live:
+            <a href="https://linkedin.com/company/geovexa" target="_blank" rel="noopener noreferrer" class="social-pill">
+              LinkedIn
+            </a>
+            -->
+            <span class="social-pill social-soon" title="Coming soon">LinkedIn (Coming Soon)</span>
+          </div>
+        </div>
+
+        <!-- Zero-Backend WhatsApp Quick-Quote Composer -->
+        <div class="quote-box reveal">
+          <h3>Quick WhatsApp Inquiry</h3>
+          <p class="quote-sub">Select your service and location—this opens directly in WhatsApp with a pre-filled brief.</p>
+
+          <form id="whatsappForm" class="quote-form">
+            <label>
+              <span>Service Pillar</span>
+              <select id="waService" required>
+                <option value="Surveying">Surveying (Cadastral, Topo, Engineering, Subdivision)</option>
+                <option value="Geodesy & 3D">Geodesy &amp; 3D (GNSS/RTK, Control, 3D Terrain)</option>
+                <option value="GIS">GIS (Spatial Analysis, Web Mapping, Dashboards)</option>
+                <option value="Remote Sensing">Remote Sensing (Drone Mapping, Satellite, Crop/Hazard)</option>
+                <option value="General Consultation">General Geospatial Consultation</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Project Location (County / Town)</span>
+              <input type="text" id="waLocation" placeholder="e.g., Kiambu, Nakuru, Nairobi" required />
+            </label>
+
+            <label>
+              <span>Brief Details</span>
+              <textarea id="waDetails" rows="3" placeholder="Approximate acreage, timeline, or deliverables needed..."></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Send Inquiry via WhatsApp →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">geovexa</span>
+        <span class="footer-tagline">Survey. Map. Monitor. Analyse.</span>
+      </div>
+      <div class="footer-meta">
+        <span>@geovexa · Nairobi, Kenya</span>
+        <span>&copy; <span id="year"></span> Geovexa Africa. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet.js Script -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
